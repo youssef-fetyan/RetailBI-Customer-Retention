@@ -1,0 +1,56 @@
+# ==============================================================================
+# Beyond the First Purchase — BI Project .gitignore
+# Stack: SQL Server, Visual Studio / SSIS, Power BI, Python / Jupyter ML
+# ==============================================================================
+# Tracked project files (NOT ignored):
+#   - sample_output/Raw_InvoiceLines.csv, sample_output/Product_Category.csv,
+#     and all .py / .md files in sample_output/
+#   - All .sql, .dtsx, .dtproj, .pbix, .ipynb, .md, and docs/screenshots/* files
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Large / local-only data & SQL Server backups
+# ------------------------------------------------------------------------------
+# Original UCI Excel workbook (45.6 MB) — kept locally for final submission only
+online+retail+ii/
+
+# SQL Server database backups — shared separately with version stamps (D8)
+sql/backup/*.bak
+
+# ------------------------------------------------------------------------------
+# 2. Visual Studio / SSDT / SSIS build & user artifacts
+# ------------------------------------------------------------------------------
+.vs/
+**/bin/
+**/obj/
+*.user
+*.dtproj.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ------------------------------------------------------------------------------
+# 3. Python / Jupyter / ML environment & cache files
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.env
+*.egg-info/
+
+# ------------------------------------------------------------------------------
+# 4. OS, Office, and local scratch artifacts
+# ------------------------------------------------------------------------------
+# Excel / Word temporary lock files
+~$*
+
+# Windows & macOS metadata
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local scratch directory
+scratch/
