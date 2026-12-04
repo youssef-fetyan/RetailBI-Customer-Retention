@@ -15,6 +15,7 @@
 online+retail+ii/
 
 # SQL Server database backups — shared separately with version stamps (D8)
+*.bak
 sql/backup/*.bak
 
 # ------------------------------------------------------------------------------

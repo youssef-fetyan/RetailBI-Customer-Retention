@@ -1,0 +1,1371 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package" DTS:CreationName="Microsoft.Package" DTS:CreatorComputerName="BIPROJECT" DTS:CreatorName="Fetyan"
+  DTS:DTSID="{3BF4B5C1-122A-42FE-BF05-FD679D30B70E}" DTS:ExecutableType="Microsoft.Package" DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033" DTS:ObjectName="02_Transform_Load_And_Finalize" DTS:PackageType="5" DTS:VersionBuild="1" DTS:VersionGUID="{4C76D62C-902C-434D-B97F-42A8A9E7F388}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[RetailBI]" DTS:CreationName="OLEDB" DTS:DTSID="{9E3A7F15-0F00-4C32-8FCA-F31597BC50E5}" DTS:ObjectName="RetailBI">
+      <DTS:PropertyExpression DTS:Name="ConnectionString">"Data Source=" + @[$Package::ServerName] + ";Initial Catalog=" + @[$Package::DatabaseName] + ";Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Trust Server Certificate=True;Auto Translate=False;"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectRetryCount="1" DTS:ConnectRetryInterval="5" DTS:ConnectionString="Data Source=localhost;Initial Catalog=RetailBI;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Trust Server Certificate=True;Auto Translate=False;"/>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{2839162B-BA24-4BB3-9BF1-78EC045E9CC3}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="RunID"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{7AD80350-8902-4416-A03A-87CF031E0363}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="RowsRead"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{A60005B5-4B81-48BE-BBDC-3EA7FAB16B8A}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="RowsInserted"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{DF4BF251-21E4-4234-931F-936A545F2C6D}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="RowsRejected"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{0B4B9C40-EB77-44BA-AEF3-766894A4BB74}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="ConvertErrorCount"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{700CBE3A-736E-4D08-9FF6-4FD55D49E82E}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="NoCategoryCount"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+  </DTS:Variables>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter DTS:CreationName="" DTS:DataType="8" DTS:Description="Target SQL Server instance name" DTS:DTSID="{C1D8E3F4-5A6B-47C8-9D0E-1F2A3B4C5D33}" DTS:ObjectName="ServerName">
+      <DTS:Property DTS:DataType="8" DTS:Name="ParameterValue">localhost</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter DTS:CreationName="" DTS:DataType="8" DTS:Description="Target SQL Server database name" DTS:DTSID="{F9E8D7C6-4B3A-4210-8F7E-6D5C4B3A2F44}" DTS:ObjectName="DatabaseName">
+      <DTS:Property DTS:DataType="8" DTS:Name="ParameterValue">RetailBI</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\Insert RunLog Running" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{2F5164C4-D741-48F5-B767-40930973755C}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Insert RunLog Running" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; (C) 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{9E3A7F15-0F00-4C32-8FCA-F31597BC50E5}" SQLTask:SqlStatementSource="SET NOCOUNT ON;&#10;INSERT INTO dbo.ETL_RunLog (PackageName, StartedAt, EndedAt, RowsRead, RowsInserted, RowsRejected, Status)&#10;VALUES (N'02_Transform_Load_And_Finalize', SYSDATETIME(), NULL, NULL, NULL, NULL, N'Running');&#10;SELECT CAST(SCOPE_IDENTITY() AS INT) AS RunID;" SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding SQLTask:ResultName="0" SQLTask:DtsVariableName="User::RunID"/>
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Clear Star Schema" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{58E64C02-C682-42ED-AB98-7785C11A21B4}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Clear Star Schema" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; (C) 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{9E3A7F15-0F00-4C32-8FCA-F31597BC50E5}" SQLTask:SqlStatementSource="-- 1. child first: FactSales references DimCustomer, DimProduct and DimDate&#10;DELETE FROM dbo.FactSales;&#10;&#10;-- 2. DimCustomer: keep the &quot;Unknown&quot; row (CustomerKey = -1), delete every real customer&#10;DELETE FROM dbo.DimCustomer WHERE CustomerKey &lt;&gt; -1;&#10;IF NOT EXISTS (SELECT 1 FROM dbo.DimCustomer WHERE CustomerKey = -1)&#10;    INSERT INTO dbo.DimCustomer (CustomerKey, CustomerID, Country)&#10;    VALUES (-1, NULL, N'Unknown');&#10;&#10;-- 3. DimProduct: restart the identity so that ProductKey is reproducible&#10;DELETE FROM dbo.DimProduct;&#10;DBCC CHECKIDENT ('dbo.DimProduct', RESEED, 0);&#10;&#10;-- 4. Audit table&#10;DELETE FROM dbo.Audit_RejectedRows;" SQLTask:ResultType="ResultSetType_None" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Load DimProduct" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{884F8FEE-7097-4729-9780-8CD28B284D3E}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Load DimProduct" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; (C) 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{9E3A7F15-0F00-4C32-8FCA-F31597BC50E5}" SQLTask:SqlStatementSource="INSERT INTO dbo.DimProduct (StockCode, Description, Category)&#10;SELECT&#10;    CAST(UPPER(TRIM(StockCode)) AS NVARCHAR(20)) AS StockCode,&#10;    CAST(NULLIF(TRIM(Description), N'') AS NVARCHAR(100)) AS Description,&#10;    CAST(TRIM(Derived_Category) AS NVARCHAR(50)) AS Category&#10;FROM dbo.stg_ProductCategory;" SQLTask:ResultType="ResultSetType_None" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Load DimCustomer" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{52019650-BEEA-45B4-A22B-0B088C6574FB}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Load DimCustomer" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; (C) 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{9E3A7F15-0F00-4C32-8FCA-F31597BC50E5}" SQLTask:SqlStatementSource="INSERT INTO dbo.DimCustomer (CustomerKey, CustomerID)&#10;SELECT DISTINCT&#10;    CAST(TRIM(CustomerID) AS INT) AS CustomerKey,&#10;    CAST(TRIM(CustomerID) AS INT) AS CustomerID&#10;FROM dbo.stg_InvoiceLines&#10;WHERE CustomerID IS NOT NULL&#10;  AND TRIM(CustomerID) &lt;&gt; N''&#10;  AND TRY_CAST(TRIM(CustomerID) AS INT) IS NOT NULL;" SQLTask:ResultType="ResultSetType_None" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\DFT Transform and Load FactSales" DTS:CreationName="Microsoft.Pipeline" DTS:Description="Data Flow Task" DTS:DTSID="{8E779F03-5C09-4A18-A5A3-D3852D257B48}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="DFT Transform and Load FactSales" DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines" componentClassID="Microsoft.OLEDBSource" contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7" description="OLE DB Source" name="OLE DB Source stg_InvoiceLines" usesDispositions="true" version="7">
+      <properties>
+        <property dataType="System.Int32" name="CommandTimeout">0</property>
+        <property dataType="System.String" name="OpenRowset"></property>
+        <property dataType="System.String" name="OpenRowsetVariable"></property>
+        <property dataType="System.String" name="SqlCommand">SELECT
+    CAST(Source_Row_ID AS INT) AS Source_Row_ID_Int,
+    Invoice,
+    StockCode,
+    Description,
+    Quantity,
+    InvoiceDate,
+    Price,
+    CustomerID,
+    Country,
+    CAST(
+        ROW_NUMBER() OVER (
+            PARTITION BY Invoice, StockCode, Description, Quantity, InvoiceDate, Price, CustomerID, Country
+            ORDER BY CAST(Source_Row_ID AS INT)
+        ) AS INT
+    ) AS DuplicateSeqNo
+FROM dbo.stg_InvoiceLines</property>
+        <property dataType="System.String" name="SqlCommandVariable"></property>
+        <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+        <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+        <property dataType="System.Int32" name="AccessMode" typeConverter="AccessMode">2</property>
+        <property dataType="System.String" name="ParameterMapping"></property>
+      </properties>
+      <connections>
+        <connection refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[RetailBI]" connectionManagerRefId="Package.ConnectionManagers[RetailBI]" name="OleDbConnection"/>
+      </connections>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output]" name="OLE DB Source Output">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Source_Row_ID_Int]" dataType="i4" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[Source_Row_ID_Int]" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Source_Row_ID_Int]" name="Source_Row_ID_Int" truncationRowDisposition="FailComponent"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Invoice]" dataType="wstr" length="200" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[Invoice]" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Invoice]" name="Invoice" truncationRowDisposition="FailComponent"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[StockCode]" dataType="wstr" length="200" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[StockCode]" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[StockCode]" name="StockCode" truncationRowDisposition="FailComponent"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Description]" dataType="wstr" length="200" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[Description]" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Description]" name="Description" truncationRowDisposition="FailComponent"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Quantity]" dataType="wstr" length="200" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[Quantity]" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Quantity]" name="Quantity" truncationRowDisposition="FailComponent"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[InvoiceDate]" dataType="wstr" length="200" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[InvoiceDate]" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[InvoiceDate]" name="InvoiceDate" truncationRowDisposition="FailComponent"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Price]" dataType="wstr" length="200" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[Price]" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Price]" name="Price" truncationRowDisposition="FailComponent"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[CustomerID]" dataType="wstr" length="200" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[CustomerID]" name="CustomerID" truncationRowDisposition="FailComponent"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Country]" dataType="wstr" length="200" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[Country]" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Country]" name="Country" truncationRowDisposition="FailComponent"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[DuplicateSeqNo]" dataType="i4" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[DuplicateSeqNo]" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[DuplicateSeqNo]" name="DuplicateSeqNo" truncationRowDisposition="FailComponent"/>
+          </outputColumns>
+          <externalMetadataColumns isUsed="True">
+            <externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[Source_Row_ID_Int]" dataType="i4" name="Source_Row_ID_Int"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[Invoice]" dataType="wstr" length="200" name="Invoice"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[StockCode]" dataType="wstr" length="200" name="StockCode"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[Description]" dataType="wstr" length="200" name="Description"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[Quantity]" dataType="wstr" length="200" name="Quantity"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[InvoiceDate]" dataType="wstr" length="200" name="InvoiceDate"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[Price]" dataType="wstr" length="200" name="Price"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]" dataType="wstr" length="200" name="CustomerID"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[Country]" dataType="wstr" length="200" name="Country"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].ExternalColumns[DuplicateSeqNo]" dataType="i4" name="DuplicateSeqNo"/>
+          </externalMetadataColumns>
+        </output>
+        <output refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output]" isErrorOut="true" name="OLE DB Source Error Output">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[Source_Row_ID_Int]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[Source_Row_ID_Int]" name="Source_Row_ID_Int"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[Invoice]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[Invoice]" name="Invoice"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[StockCode]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[StockCode]" name="StockCode"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[Description]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[Description]" name="Description"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[Quantity]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[Quantity]" name="Quantity"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[InvoiceDate]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[InvoiceDate]" name="InvoiceDate"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[Price]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[Price]" name="Price"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[CustomerID]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[CustomerID]" name="CustomerID"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[Country]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[Country]" name="Country"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[DuplicateSeqNo]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[DuplicateSeqNo]" name="DuplicateSeqNo"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\RC Rows Read" componentClassID="Microsoft.RowCount" contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Counts rows as they pass through a data flow." name="RC Rows Read">
+      <properties>
+        <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::RowsRead</property>
+      </properties>
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\RC Rows Read.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\RC Rows Read.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT Transform and Load FactSales\RC Rows Read.Inputs[Row Count Input 1]">
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata" componentClassID="Microsoft.DerivedColumn" contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Creates new column values by applying expressions to transformation input columns." name="DER Normalize and Audit Metadata" usesDispositions="true">
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Inputs[Derived Column Input]" description="Input to the Derived Column Transformation" name="Derived Column Input">
+          <inputColumns>
+            <inputColumn refId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Inputs[Derived Column Input].Columns[StockCode]" cachedDataType="wstr" cachedLength="200" cachedName="StockCode" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[StockCode]" usageType="readOnly"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Inputs[Derived Column Input].Columns[CustomerID]" cachedDataType="wstr" cachedLength="200" cachedName="CustomerID" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[CustomerID]" usageType="readOnly"/>
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output]" description="Default Output of the Derived Column Transformation" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]" dataType="wstr" length="20" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]" name="NormStockCode" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">(DT_WSTR,20)(ISNULL(#{Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[StockCode]}) ? "" : UPPER(TRIM(#{Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[StockCode]})))</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">(DT_WSTR,20)(ISNULL(StockCode) ? "" : UPPER(TRIM(StockCode)))</property>
+          </properties>
+        </outputColumn>
+<outputColumn refId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[CustomerIDClean]" dataType="wstr" length="200" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[CustomerIDClean]" name="CustomerIDClean" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">ISNULL(#{Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[CustomerID]}) || TRIM(#{Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[CustomerID]}) == "" ? NULL(DT_WSTR,200) : TRIM(#{Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[CustomerID]})</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">ISNULL(CustomerID) || TRIM(CustomerID) == "" ? NULL(DT_WSTR,200) : TRIM(CustomerID)</property>
+          </properties>
+        </outputColumn>
+<outputColumn refId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditPackageName]" dataType="wstr" length="100" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditPackageName]" name="AuditPackageName" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">(DT_WSTR,100)"02_Transform_Load_And_Finalize"</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">(DT_WSTR,100)"02_Transform_Load_And_Finalize"</property>
+          </properties>
+        </outputColumn>
+<outputColumn refId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditRunID]" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditRunID]" name="AuditRunID" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">@[User::RunID]</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">@[User::RunID]</property>
+          </properties>
+        </outputColumn>
+<outputColumn refId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditLoadedAt]" dataType="dbTimeStamp2" scale="7" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditLoadedAt]" name="AuditLoadedAt" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">(DT_DBTIMESTAMP2,7)GETDATE()</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">(DT_DBTIMESTAMP2,7)GETDATE()</property>
+          </properties>
+        </outputColumn>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+        <output refId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Error Output]" description="Error Output of the Derived Column Transformation" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\CS Check CXL" componentClassID="Microsoft.ConditionalSplit" contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Routes data rows to different outputs depending on the content of the data." name="CS Check CXL" usesDispositions="true">
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\CS Check CXL.Inputs[Conditional Split Input]" description="Input to the Conditional Split Transformation" name="Conditional Split Input">
+          <inputColumns>
+            <inputColumn refId="Package\DFT Transform and Load FactSales\CS Check CXL.Inputs[Conditional Split Input].Columns[Invoice]" cachedDataType="wstr" cachedLength="200" cachedName="Invoice" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Invoice]" usageType="readOnly"/>
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\CS Check CXL.Outputs[CXL]" description="Output 1 of the Conditional Split Transformation" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" exclusionGroup="1" name="CXL" synchronousInputId="Package\DFT Transform and Load FactSales\CS Check CXL.Inputs[Conditional Split Input]" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Specifies the expression." name="Expression">!ISNULL(#{Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Invoice]}) &amp;&amp; UPPER(LEFT(TRIM(#{Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Invoice]}),1)) == "C"</property>
+            <property containsID="true" dataType="System.String" description="Specifies the friendly version of the expression." expressionType="Notify" name="FriendlyExpression">!ISNULL(Invoice) &amp;&amp; UPPER(LEFT(TRIM(Invoice),1)) == "C"</property>
+            <property dataType="System.Int32" description="Specifies the position of the condition in the list of conditions that the transformation evaluates." name="EvaluationOrder">0</property>
+          </properties>
+          <externalMetadataColumns/>
+        </output>
+<output refId="Package\DFT Transform and Load FactSales\CS Check CXL.Outputs[Not CXL]" description="Default Output of the Conditional Split Transformation" exclusionGroup="1" name="Not CXL" synchronousInputId="Package\DFT Transform and Load FactSales\CS Check CXL.Inputs[Conditional Split Input]">
+          <properties>
+            <property dataType="System.Boolean" name="IsDefaultOut">true</property>
+          </properties>
+          <externalMetadataColumns/>
+        </output>
+<output refId="Package\DFT Transform and Load FactSales\CS Check CXL.Outputs[Conditional Split Error Output]" description="Error Output of the Conditional Split Transformation" exclusionGroup="1" isErrorOut="true" name="Conditional Split Error Output" synchronousInputId="Package\DFT Transform and Load FactSales\CS Check CXL.Inputs[Conditional Split Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\CS Check CXL.Outputs[Conditional Split Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\CS Check CXL.Outputs[Conditional Split Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\CS Check CXL.Outputs[Conditional Split Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\CS Check CXL.Outputs[Conditional Split Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\DCV Convert Types" componentClassID="Microsoft.DataConvert" contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Data Conversion" name="DCV Convert Types" usesDispositions="true">
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\DCV Convert Types.Inputs[Data Conversion Input]" name="Data Conversion Input">
+          <inputColumns>
+            <inputColumn refId="Package\DFT Transform and Load FactSales\DCV Convert Types.Inputs[Data Conversion Input].Columns[Quantity]" cachedDataType="wstr" cachedLength="200" cachedName="Quantity" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Quantity]" />
+<inputColumn refId="Package\DFT Transform and Load FactSales\DCV Convert Types.Inputs[Data Conversion Input].Columns[Price]" cachedDataType="wstr" cachedLength="200" cachedName="Price" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Price]" />
+<inputColumn refId="Package\DFT Transform and Load FactSales\DCV Convert Types.Inputs[Data Conversion Input].Columns[InvoiceDate]" cachedDataType="wstr" cachedLength="200" cachedName="InvoiceDate" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[InvoiceDate]" />
+<inputColumn refId="Package\DFT Transform and Load FactSales\DCV Convert Types.Inputs[Data Conversion Input].Columns[CustomerIDClean]" cachedDataType="wstr" cachedLength="200" cachedName="CustomerIDClean" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[CustomerIDClean]" />
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output]" exclusionGroup="1" name="Data Conversion Output" synchronousInputId="Package\DFT Transform and Load FactSales\DCV Convert Types.Inputs[Data Conversion Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[QtyInt]" dataType="i4" errorOrTruncationOperation="Conversion" errorRowDisposition="RedirectRow" lineageId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[QtyInt]" name="QtyInt" truncationRowDisposition="RedirectRow">
+          <properties>
+            <property containsID="true" dataType="System.Int32" description="Specifies the input column used as the source of data for the conversion." name="SourceInputColumnLineageID">#{Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Quantity]}</property>
+            <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+          </properties>
+        </outputColumn>
+<outputColumn refId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[PriceDec]" dataType="numeric" precision="18" scale="3" errorOrTruncationOperation="Conversion" errorRowDisposition="RedirectRow" lineageId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[PriceDec]" name="PriceDec" truncationRowDisposition="RedirectRow">
+          <properties>
+            <property containsID="true" dataType="System.Int32" description="Specifies the input column used as the source of data for the conversion." name="SourceInputColumnLineageID">#{Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Price]}</property>
+            <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+          </properties>
+        </outputColumn>
+<outputColumn refId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[InvoiceDateTime]" dataType="dbTimeStamp" errorOrTruncationOperation="Conversion" errorRowDisposition="RedirectRow" lineageId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[InvoiceDateTime]" name="InvoiceDateTime" truncationRowDisposition="RedirectRow">
+          <properties>
+            <property containsID="true" dataType="System.Int32" description="Specifies the input column used as the source of data for the conversion." name="SourceInputColumnLineageID">#{Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[InvoiceDate]}</property>
+            <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+          </properties>
+        </outputColumn>
+<outputColumn refId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[CustomerIDInt]" dataType="i4" errorOrTruncationOperation="Conversion" errorRowDisposition="RedirectRow" lineageId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[CustomerIDInt]" name="CustomerIDInt" truncationRowDisposition="RedirectRow">
+          <properties>
+            <property containsID="true" dataType="System.Int32" description="Specifies the input column used as the source of data for the conversion." name="SourceInputColumnLineageID">#{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[CustomerIDClean]}</property>
+            <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+          </properties>
+        </outputColumn>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+        <output refId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Error Output]" exclusionGroup="1" isErrorOut="true" name="Data Conversion Error Output" synchronousInputId="Package\DFT Transform and Load FactSales\DCV Convert Types.Inputs[Data Conversion Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\CS Check Business Rules" componentClassID="Microsoft.ConditionalSplit" contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Routes data rows to different outputs depending on the content of the data." name="CS Check Business Rules" usesDispositions="true">
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Inputs[Conditional Split Input]" description="Input to the Conditional Split Transformation" name="Conditional Split Input">
+          <inputColumns>
+            <inputColumn refId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Inputs[Conditional Split Input].Columns[QtyInt]" cachedDataType="i4" cachedName="QtyInt" lineageId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[QtyInt]" usageType="readOnly"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Inputs[Conditional Split Input].Columns[PriceDec]" cachedDataType="numeric" cachedPrecision="18" cachedScale="3" cachedName="PriceDec" lineageId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[PriceDec]" usageType="readOnly"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Inputs[Conditional Split Input].Columns[NormStockCode]" cachedDataType="wstr" cachedLength="20" cachedName="NormStockCode" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]" usageType="readOnly"/>
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Outputs[QTY_NONPOS]" description="Output 1 of the Conditional Split Transformation" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" exclusionGroup="1" name="QTY_NONPOS" synchronousInputId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Inputs[Conditional Split Input]" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Specifies the expression." name="Expression">ISNULL(#{Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[QtyInt]}) || #{Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[QtyInt]} &lt;= 0</property>
+            <property containsID="true" dataType="System.String" description="Specifies the friendly version of the expression." expressionType="Notify" name="FriendlyExpression">ISNULL(QtyInt) || QtyInt &lt;= 0</property>
+            <property dataType="System.Int32" description="Specifies the position of the condition in the list of conditions that the transformation evaluates." name="EvaluationOrder">0</property>
+          </properties>
+          <externalMetadataColumns/>
+        </output>
+<output refId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Outputs[PRICE_NONPOS]" description="Output 2 of the Conditional Split Transformation" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" exclusionGroup="1" name="PRICE_NONPOS" synchronousInputId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Inputs[Conditional Split Input]" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Specifies the expression." name="Expression">ISNULL(#{Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[PriceDec]}) || #{Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[PriceDec]} &lt;= 0</property>
+            <property containsID="true" dataType="System.String" description="Specifies the friendly version of the expression." expressionType="Notify" name="FriendlyExpression">ISNULL(PriceDec) || PriceDec &lt;= 0</property>
+            <property dataType="System.Int32" description="Specifies the position of the condition in the list of conditions that the transformation evaluates." name="EvaluationOrder">1</property>
+          </properties>
+          <externalMetadataColumns/>
+        </output>
+<output refId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Outputs[NON_MERCH]" description="Output 3 of the Conditional Split Transformation" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" exclusionGroup="1" name="NON_MERCH" synchronousInputId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Inputs[Conditional Split Input]" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Specifies the expression." name="Expression">#{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]} == "ADJUST" || #{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]} == "ADJUST2" || #{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]} == "AMAZONFEE" || #{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]} == "B" || #{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]} == "BANK CHARGES" || #{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]} == "C2" || #{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]} == "C3" || #{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]} == "CRUK" || #{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]} == "D" || #{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]} == "DOT" || #{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]} == "M" || #{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]} == "PADS" || #{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]} == "POST" || #{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]} == "S" || #{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]} == "TEST001"</property>
+            <property containsID="true" dataType="System.String" description="Specifies the friendly version of the expression." expressionType="Notify" name="FriendlyExpression">NormStockCode == "ADJUST" || NormStockCode == "ADJUST2" || NormStockCode == "AMAZONFEE" || NormStockCode == "B" || NormStockCode == "BANK CHARGES" || NormStockCode == "C2" || NormStockCode == "C3" || NormStockCode == "CRUK" || NormStockCode == "D" || NormStockCode == "DOT" || NormStockCode == "M" || NormStockCode == "PADS" || NormStockCode == "POST" || NormStockCode == "S" || NormStockCode == "TEST001"</property>
+            <property dataType="System.Int32" description="Specifies the position of the condition in the list of conditions that the transformation evaluates." name="EvaluationOrder">2</property>
+          </properties>
+          <externalMetadataColumns/>
+        </output>
+<output refId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Outputs[Valid Merchandise]" description="Default Output of the Conditional Split Transformation" exclusionGroup="1" name="Valid Merchandise" synchronousInputId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Inputs[Conditional Split Input]">
+          <properties>
+            <property dataType="System.Boolean" name="IsDefaultOut">true</property>
+          </properties>
+          <externalMetadataColumns/>
+        </output>
+<output refId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Outputs[Conditional Split Error Output]" description="Error Output of the Conditional Split Transformation" exclusionGroup="1" isErrorOut="true" name="Conditional Split Error Output" synchronousInputId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Inputs[Conditional Split Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Outputs[Conditional Split Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Outputs[Conditional Split Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Outputs[Conditional Split Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Outputs[Conditional Split Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\LKP DimProduct" componentClassID="Microsoft.Lookup" contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6" description="Joins NormStockCode against DimProduct to retrieve ProductKey." name="LKP DimProduct" usesDispositions="true" version="6">
+      <properties>
+        <property dataType="System.String" name="SqlCommand">SELECT ProductKey, StockCode FROM dbo.DimProduct</property>
+        <property dataType="System.String" name="SqlCommandParam">select * from (SELECT ProductKey, StockCode FROM dbo.DimProduct) [refTable] where [refTable].[StockCode] = ?</property>
+        <property dataType="System.Int32" name="ConnectionType" typeConverter="LookupConnectionType">0</property>
+        <property dataType="System.Int32" name="CacheType" typeConverter="CacheType">0</property>
+        <property dataType="System.Int32" name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">1</property>
+        <property dataType="System.Int32" name="NoMatchCachePercentage">0</property>
+        <property dataType="System.Int32" name="MaxMemoryUsage">25</property>
+        <property dataType="System.Int64" name="MaxMemoryUsage64">25</property>
+        <property dataType="System.String" name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ProductKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="StockCode" dataType="DT_WSTR" length="20" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+        <property containsID="true" dataType="System.String" name="ParameterMap">#{Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]};</property>
+        <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+        <property dataType="System.Boolean" name="TreatDuplicateKeysAsError">false</property>
+      </properties>
+      <connections>
+        <connection refId="Package\DFT Transform and Load FactSales\LKP DimProduct.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[RetailBI]" connectionManagerRefId="Package.ConnectionManagers[RetailBI]" name="OleDbConnection"/>
+      </connections>
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\LKP DimProduct.Inputs[Lookup Input]" name="Lookup Input">
+          <inputColumns>
+            <inputColumn refId="Package\DFT Transform and Load FactSales\LKP DimProduct.Inputs[Lookup Input].Columns[NormStockCode]" cachedDataType="wstr" cachedLength="20" cachedName="NormStockCode" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[NormStockCode]">
+              <properties>
+                <property dataType="System.String" name="JoinToReferenceColumn">StockCode</property>
+                <property dataType="System.Null" name="CopyFromReferenceColumn"/>
+              </properties>
+            </inputColumn>
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\LKP DimProduct.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\DFT Transform and Load FactSales\LKP DimProduct.Inputs[Lookup Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\LKP DimProduct.Outputs[Lookup Match Output].Columns[ProductKey]" dataType="i4" errorOrTruncationOperation="Copy Column" lineageId="Package\DFT Transform and Load FactSales\LKP DimProduct.Outputs[Lookup Match Output].Columns[ProductKey]" name="ProductKey" truncationRowDisposition="FailComponent">
+              <properties>
+                <property dataType="System.String" name="CopyFromReferenceColumn">ProductKey</property>
+              </properties>
+            </outputColumn>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+        <output refId="Package\DFT Transform and Load FactSales\LKP DimProduct.Outputs[Lookup No Match Output]" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\DFT Transform and Load FactSales\LKP DimProduct.Inputs[Lookup Input]">
+          <externalMetadataColumns/>
+        </output>
+        <output refId="Package\DFT Transform and Load FactSales\LKP DimProduct.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\DFT Transform and Load FactSales\LKP DimProduct.Inputs[Lookup Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\LKP DimProduct.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\LKP DimProduct.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\LKP DimProduct.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\LKP DimProduct.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\DER Fact Columns" componentClassID="Microsoft.DerivedColumn" contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Creates new column values by applying expressions to transformation input columns." name="DER Fact Columns" usesDispositions="true">
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Inputs[Derived Column Input]" description="Input to the Derived Column Transformation" name="Derived Column Input">
+          <inputColumns>
+            <inputColumn refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Inputs[Derived Column Input].Columns[CustomerIDInt]" cachedDataType="i4" cachedName="CustomerIDInt" lineageId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[CustomerIDInt]" usageType="readOnly"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Inputs[Derived Column Input].Columns[InvoiceDateTime]" cachedDataType="dbTimeStamp" cachedName="InvoiceDateTime" lineageId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[InvoiceDateTime]" usageType="readOnly"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Inputs[Derived Column Input].Columns[QtyInt]" cachedDataType="i4" cachedName="QtyInt" lineageId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[QtyInt]" usageType="readOnly"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Inputs[Derived Column Input].Columns[PriceDec]" cachedDataType="numeric" cachedPrecision="18" cachedScale="3" cachedName="PriceDec" lineageId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[PriceDec]" usageType="readOnly"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Inputs[Derived Column Input].Columns[Invoice]" cachedDataType="wstr" cachedLength="200" cachedName="Invoice" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Invoice]" usageType="readOnly"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Inputs[Derived Column Input].Columns[Country]" cachedDataType="wstr" cachedLength="200" cachedName="Country" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Country]" usageType="readOnly"/>
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output]" description="Default Output of the Derived Column Transformation" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Fact Columns.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output].Columns[CustomerKey]" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output].Columns[CustomerKey]" name="CustomerKey" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">ISNULL(#{Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[CustomerIDInt]}) ? -1 : #{Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[CustomerIDInt]}</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">ISNULL(CustomerIDInt) ? -1 : CustomerIDInt</property>
+          </properties>
+        </outputColumn>
+<outputColumn refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output].Columns[DateKey]" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output].Columns[DateKey]" name="DateKey" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">YEAR(#{Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[InvoiceDateTime]}) * 10000 + MONTH(#{Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[InvoiceDateTime]}) * 100 + DAY(#{Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[InvoiceDateTime]})</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">YEAR(InvoiceDateTime) * 10000 + MONTH(InvoiceDateTime) * 100 + DAY(InvoiceDateTime)</property>
+          </properties>
+        </outputColumn>
+<outputColumn refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output].Columns[LineAmount]" dataType="numeric" precision="18" scale="2" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output].Columns[LineAmount]" name="LineAmount" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">(DT_NUMERIC,18,2)((DT_NUMERIC,18,3)#{Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[QtyInt]} * #{Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[PriceDec]})</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">(DT_NUMERIC,18,2)((DT_NUMERIC,18,3)QtyInt * PriceDec)</property>
+          </properties>
+        </outputColumn>
+<outputColumn refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output].Columns[InvoiceNo]" dataType="wstr" length="20" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output].Columns[InvoiceNo]" name="InvoiceNo" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">(DT_WSTR,20)TRIM(#{Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Invoice]})</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">(DT_WSTR,20)TRIM(Invoice)</property>
+          </properties>
+        </outputColumn>
+<outputColumn refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output].Columns[CountryClean]" dataType="wstr" length="50" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output].Columns[CountryClean]" name="CountryClean" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">(DT_WSTR,50)TRIM(#{Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Country]})</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">(DT_WSTR,50)TRIM(Country)</property>
+          </properties>
+        </outputColumn>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+        <output refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Error Output]" description="Error Output of the Derived Column Transformation" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Fact Columns.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\RC Rows Inserted" componentClassID="Microsoft.RowCount" contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Counts rows as they pass through a data flow." name="RC Rows Inserted">
+      <properties>
+        <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::RowsInserted</property>
+      </properties>
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\RC Rows Inserted.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\RC Rows Inserted.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT Transform and Load FactSales\RC Rows Inserted.Inputs[Row Count Input 1]">
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="OLE DB Destination" name="OLE DB Destination FactSales" usesDispositions="true" version="4">
+      <properties>
+        <property dataType="System.Int32" name="CommandTimeout">0</property>
+        <property dataType="System.String" name="OpenRowset">[dbo].[FactSales]</property>
+        <property dataType="System.String" name="OpenRowsetVariable"></property>
+        <property dataType="System.String" name="SqlCommand"></property>
+        <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+        <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+        <property dataType="System.Int32" name="AccessMode" typeConverter="AccessMode">3</property>
+        <property dataType="System.Boolean" name="FastLoadKeepIdentity">false</property>
+        <property dataType="System.Boolean" name="FastLoadKeepNulls">true</property>
+        <property dataType="System.String" name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+        <property dataType="System.Int32" name="FastLoadMaxInsertCommitSize">2147483647</property>
+      </properties>
+      <connections>
+        <connection refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[RetailBI]" connectionManagerRefId="Package.ConnectionManagers[RetailBI]" name="OleDbConnection"/>
+      </connections>
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
+          <inputColumns>
+            <inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].Columns[Source_Row_ID_Int]" cachedDataType="i4" cachedName="Source_Row_ID_Int" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Source_Row_ID_Int]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[Source_Row_ID]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].Columns[DateKey]" cachedDataType="i4" cachedName="DateKey" lineageId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output].Columns[DateKey]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].Columns[CustomerKey]" cachedDataType="i4" cachedName="CustomerKey" lineageId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output].Columns[CustomerKey]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[CustomerKey]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].Columns[ProductKey]" cachedDataType="i4" cachedName="ProductKey" lineageId="Package\DFT Transform and Load FactSales\LKP DimProduct.Outputs[Lookup Match Output].Columns[ProductKey]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[ProductKey]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].Columns[InvoiceNo]" cachedDataType="wstr" cachedLength="20" cachedName="InvoiceNo" lineageId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output].Columns[InvoiceNo]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[InvoiceNo]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].Columns[InvoiceDateTime]" cachedDataType="dbTimeStamp" cachedName="InvoiceDateTime" lineageId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[InvoiceDateTime]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[InvoiceDateTime]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].Columns[QtyInt]" cachedDataType="i4" cachedName="QtyInt" lineageId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[QtyInt]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[Quantity]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].Columns[PriceDec]" cachedDataType="numeric" cachedPrecision="18" cachedScale="3" cachedName="PriceDec" lineageId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output].Columns[PriceDec]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[UnitPrice]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].Columns[LineAmount]" cachedDataType="numeric" cachedPrecision="18" cachedScale="2" cachedName="LineAmount" lineageId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output].Columns[LineAmount]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[LineAmount]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].Columns[DuplicateSeqNo]" cachedDataType="i4" cachedName="DuplicateSeqNo" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[DuplicateSeqNo]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[DuplicateSeqNo]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].Columns[CountryClean]" cachedDataType="wstr" cachedLength="50" cachedName="CountryClean" lineageId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output].Columns[CountryClean]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[Country]"/>
+          </inputColumns>
+          <externalMetadataColumns isUsed="True">
+            <externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[Source_Row_ID]" dataType="i4" name="Source_Row_ID"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]" dataType="i4" name="DateKey"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[CustomerKey]" dataType="i4" name="CustomerKey"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[ProductKey]" dataType="i4" name="ProductKey"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[InvoiceNo]" dataType="wstr" length="20" name="InvoiceNo"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[InvoiceDateTime]" dataType="dbTimeStamp" name="InvoiceDateTime"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[Quantity]" dataType="i4" name="Quantity"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[UnitPrice]" dataType="numeric" precision="18" scale="3" name="UnitPrice"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[LineAmount]" dataType="numeric" precision="18" scale="2" name="LineAmount"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[DuplicateSeqNo]" dataType="i4" name="DuplicateSeqNo"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input].ExternalColumns[Country]" dataType="wstr" length="50" name="Country"/>
+          </externalMetadataColumns>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\RC Convert Error" componentClassID="Microsoft.RowCount" contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Counts rows as they pass through a data flow." name="RC Convert Error">
+      <properties>
+        <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::ConvertErrorCount</property>
+      </properties>
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\RC Convert Error.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\RC Convert Error.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT Transform and Load FactSales\RC Convert Error.Inputs[Row Count Input 1]">
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\RC No Category" componentClassID="Microsoft.RowCount" contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Counts rows as they pass through a data flow." name="RC No Category">
+      <properties>
+        <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::NoCategoryCount</property>
+      </properties>
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\RC No Category.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\RC No Category.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT Transform and Load FactSales\RC No Category.Inputs[Row Count Input 1]">
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\DER Reason CXL" componentClassID="Microsoft.DerivedColumn" contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Creates new column values by applying expressions to transformation input columns." name="DER Reason CXL" usesDispositions="true">
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\DER Reason CXL.Inputs[Derived Column Input]" description="Input to the Derived Column Transformation" name="Derived Column Input">
+          <inputColumns>
+            
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\DER Reason CXL.Outputs[Derived Column Output]" description="Default Output of the Derived Column Transformation" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Reason CXL.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason CXL.Outputs[Derived Column Output].Columns[ReasonCode]" dataType="str" length="20" codePage="1252" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Reason CXL.Outputs[Derived Column Output].Columns[ReasonCode]" name="ReasonCode" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">(DT_STR,20,1252)"CXL"</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">(DT_STR,20,1252)"CXL"</property>
+          </properties>
+        </outputColumn>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+        <output refId="Package\DFT Transform and Load FactSales\DER Reason CXL.Outputs[Derived Column Error Output]" description="Error Output of the Derived Column Transformation" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Reason CXL.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason CXL.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Reason CXL.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason CXL.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Reason CXL.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\DER Reason CONVERT_ERROR" componentClassID="Microsoft.DerivedColumn" contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Creates new column values by applying expressions to transformation input columns." name="DER Reason CONVERT_ERROR" usesDispositions="true">
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\DER Reason CONVERT_ERROR.Inputs[Derived Column Input]" description="Input to the Derived Column Transformation" name="Derived Column Input">
+          <inputColumns>
+            
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\DER Reason CONVERT_ERROR.Outputs[Derived Column Output]" description="Default Output of the Derived Column Transformation" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Reason CONVERT_ERROR.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason CONVERT_ERROR.Outputs[Derived Column Output].Columns[ReasonCode]" dataType="str" length="20" codePage="1252" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Reason CONVERT_ERROR.Outputs[Derived Column Output].Columns[ReasonCode]" name="ReasonCode" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">(DT_STR,20,1252)"CONVERT_ERROR"</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">(DT_STR,20,1252)"CONVERT_ERROR"</property>
+          </properties>
+        </outputColumn>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+        <output refId="Package\DFT Transform and Load FactSales\DER Reason CONVERT_ERROR.Outputs[Derived Column Error Output]" description="Error Output of the Derived Column Transformation" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Reason CONVERT_ERROR.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason CONVERT_ERROR.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Reason CONVERT_ERROR.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason CONVERT_ERROR.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Reason CONVERT_ERROR.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\DER Reason QTY_NONPOS" componentClassID="Microsoft.DerivedColumn" contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Creates new column values by applying expressions to transformation input columns." name="DER Reason QTY_NONPOS" usesDispositions="true">
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\DER Reason QTY_NONPOS.Inputs[Derived Column Input]" description="Input to the Derived Column Transformation" name="Derived Column Input">
+          <inputColumns>
+            
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\DER Reason QTY_NONPOS.Outputs[Derived Column Output]" description="Default Output of the Derived Column Transformation" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Reason QTY_NONPOS.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason QTY_NONPOS.Outputs[Derived Column Output].Columns[ReasonCode]" dataType="str" length="20" codePage="1252" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Reason QTY_NONPOS.Outputs[Derived Column Output].Columns[ReasonCode]" name="ReasonCode" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">(DT_STR,20,1252)"QTY_NONPOS"</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">(DT_STR,20,1252)"QTY_NONPOS"</property>
+          </properties>
+        </outputColumn>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+        <output refId="Package\DFT Transform and Load FactSales\DER Reason QTY_NONPOS.Outputs[Derived Column Error Output]" description="Error Output of the Derived Column Transformation" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Reason QTY_NONPOS.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason QTY_NONPOS.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Reason QTY_NONPOS.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason QTY_NONPOS.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Reason QTY_NONPOS.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\DER Reason PRICE_NONPOS" componentClassID="Microsoft.DerivedColumn" contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Creates new column values by applying expressions to transformation input columns." name="DER Reason PRICE_NONPOS" usesDispositions="true">
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\DER Reason PRICE_NONPOS.Inputs[Derived Column Input]" description="Input to the Derived Column Transformation" name="Derived Column Input">
+          <inputColumns>
+            
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\DER Reason PRICE_NONPOS.Outputs[Derived Column Output]" description="Default Output of the Derived Column Transformation" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Reason PRICE_NONPOS.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason PRICE_NONPOS.Outputs[Derived Column Output].Columns[ReasonCode]" dataType="str" length="20" codePage="1252" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Reason PRICE_NONPOS.Outputs[Derived Column Output].Columns[ReasonCode]" name="ReasonCode" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">(DT_STR,20,1252)"PRICE_NONPOS"</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">(DT_STR,20,1252)"PRICE_NONPOS"</property>
+          </properties>
+        </outputColumn>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+        <output refId="Package\DFT Transform and Load FactSales\DER Reason PRICE_NONPOS.Outputs[Derived Column Error Output]" description="Error Output of the Derived Column Transformation" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Reason PRICE_NONPOS.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason PRICE_NONPOS.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Reason PRICE_NONPOS.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason PRICE_NONPOS.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Reason PRICE_NONPOS.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\DER Reason NON_MERCH" componentClassID="Microsoft.DerivedColumn" contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Creates new column values by applying expressions to transformation input columns." name="DER Reason NON_MERCH" usesDispositions="true">
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\DER Reason NON_MERCH.Inputs[Derived Column Input]" description="Input to the Derived Column Transformation" name="Derived Column Input">
+          <inputColumns>
+            
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\DER Reason NON_MERCH.Outputs[Derived Column Output]" description="Default Output of the Derived Column Transformation" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Reason NON_MERCH.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason NON_MERCH.Outputs[Derived Column Output].Columns[ReasonCode]" dataType="str" length="20" codePage="1252" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Reason NON_MERCH.Outputs[Derived Column Output].Columns[ReasonCode]" name="ReasonCode" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">(DT_STR,20,1252)"NON_MERCH"</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">(DT_STR,20,1252)"NON_MERCH"</property>
+          </properties>
+        </outputColumn>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+        <output refId="Package\DFT Transform and Load FactSales\DER Reason NON_MERCH.Outputs[Derived Column Error Output]" description="Error Output of the Derived Column Transformation" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Reason NON_MERCH.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason NON_MERCH.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Reason NON_MERCH.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason NON_MERCH.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Reason NON_MERCH.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\DER Reason NO_CATEGORY" componentClassID="Microsoft.DerivedColumn" contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Creates new column values by applying expressions to transformation input columns." name="DER Reason NO_CATEGORY" usesDispositions="true">
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\DER Reason NO_CATEGORY.Inputs[Derived Column Input]" description="Input to the Derived Column Transformation" name="Derived Column Input">
+          <inputColumns>
+            
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\DER Reason NO_CATEGORY.Outputs[Derived Column Output]" description="Default Output of the Derived Column Transformation" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Reason NO_CATEGORY.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason NO_CATEGORY.Outputs[Derived Column Output].Columns[ReasonCode]" dataType="str" length="20" codePage="1252" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT Transform and Load FactSales\DER Reason NO_CATEGORY.Outputs[Derived Column Output].Columns[ReasonCode]" name="ReasonCode" truncationRowDisposition="FailComponent">
+          <properties>
+            <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">(DT_STR,20,1252)"NO_CATEGORY"</property>
+            <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">(DT_STR,20,1252)"NO_CATEGORY"</property>
+          </properties>
+        </outputColumn>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+        <output refId="Package\DFT Transform and Load FactSales\DER Reason NO_CATEGORY.Outputs[Derived Column Error Output]" description="Error Output of the Derived Column Transformation" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT Transform and Load FactSales\DER Reason NO_CATEGORY.Inputs[Derived Column Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason NO_CATEGORY.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Reason NO_CATEGORY.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\DER Reason NO_CATEGORY.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\DER Reason NO_CATEGORY.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\Union All Audit Rows" componentClassID="Microsoft.UnionAll" contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1" description="Combines all six rejection branches into a single audit stream." name="Union All Audit Rows" version="1">
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 1]" name="Union All Input 1">
+          <inputColumns>
+            <inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 1].Columns[Source_Row_ID_Int]" cachedDataType="i4" cachedName="Source_Row_ID_Int" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Source_Row_ID_Int]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Source_Row_ID_Int]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 1].Columns[Invoice]" cachedDataType="wstr" cachedLength="200" cachedName="Invoice" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Invoice]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Invoice]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 1].Columns[StockCode]" cachedDataType="wstr" cachedLength="200" cachedName="StockCode" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[StockCode]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[StockCode]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 1].Columns[Description]" cachedDataType="wstr" cachedLength="200" cachedName="Description" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Description]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Description]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 1].Columns[Quantity]" cachedDataType="wstr" cachedLength="200" cachedName="Quantity" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Quantity]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Quantity]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 1].Columns[InvoiceDate]" cachedDataType="wstr" cachedLength="200" cachedName="InvoiceDate" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[InvoiceDate]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[InvoiceDate]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 1].Columns[Price]" cachedDataType="wstr" cachedLength="200" cachedName="Price" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Price]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Price]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 1].Columns[CustomerID]" cachedDataType="wstr" cachedLength="200" cachedName="CustomerID" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[CustomerID]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[CustomerID]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 1].Columns[Country]" cachedDataType="wstr" cachedLength="200" cachedName="Country" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Country]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Country]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 1].Columns[ReasonCode]" cachedDataType="str" cachedLength="20" cachedCodePage="1252" cachedName="ReasonCode" lineageId="Package\DFT Transform and Load FactSales\DER Reason CXL.Outputs[Derived Column Output].Columns[ReasonCode]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[ReasonCode]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 1].Columns[AuditPackageName]" cachedDataType="wstr" cachedLength="100" cachedName="AuditPackageName" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditPackageName]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditPackageName]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 1].Columns[AuditRunID]" cachedDataType="i4" cachedName="AuditRunID" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditRunID]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditRunID]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 1].Columns[AuditLoadedAt]" cachedDataType="dbTimeStamp2" cachedScale="7" cachedName="AuditLoadedAt" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditLoadedAt]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditLoadedAt]}</property>
+              </properties>
+            </inputColumn>
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+<input refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 2]" name="Union All Input 2">
+          <inputColumns>
+            <inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 2].Columns[Source_Row_ID_Int]" cachedDataType="i4" cachedName="Source_Row_ID_Int" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Source_Row_ID_Int]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Source_Row_ID_Int]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 2].Columns[Invoice]" cachedDataType="wstr" cachedLength="200" cachedName="Invoice" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Invoice]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Invoice]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 2].Columns[StockCode]" cachedDataType="wstr" cachedLength="200" cachedName="StockCode" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[StockCode]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[StockCode]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 2].Columns[Description]" cachedDataType="wstr" cachedLength="200" cachedName="Description" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Description]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Description]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 2].Columns[Quantity]" cachedDataType="wstr" cachedLength="200" cachedName="Quantity" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Quantity]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Quantity]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 2].Columns[InvoiceDate]" cachedDataType="wstr" cachedLength="200" cachedName="InvoiceDate" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[InvoiceDate]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[InvoiceDate]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 2].Columns[Price]" cachedDataType="wstr" cachedLength="200" cachedName="Price" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Price]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Price]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 2].Columns[CustomerID]" cachedDataType="wstr" cachedLength="200" cachedName="CustomerID" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[CustomerID]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[CustomerID]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 2].Columns[Country]" cachedDataType="wstr" cachedLength="200" cachedName="Country" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Country]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Country]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 2].Columns[ReasonCode]" cachedDataType="str" cachedLength="20" cachedCodePage="1252" cachedName="ReasonCode" lineageId="Package\DFT Transform and Load FactSales\DER Reason CONVERT_ERROR.Outputs[Derived Column Output].Columns[ReasonCode]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[ReasonCode]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 2].Columns[AuditPackageName]" cachedDataType="wstr" cachedLength="100" cachedName="AuditPackageName" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditPackageName]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditPackageName]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 2].Columns[AuditRunID]" cachedDataType="i4" cachedName="AuditRunID" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditRunID]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditRunID]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 2].Columns[AuditLoadedAt]" cachedDataType="dbTimeStamp2" cachedScale="7" cachedName="AuditLoadedAt" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditLoadedAt]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditLoadedAt]}</property>
+              </properties>
+            </inputColumn>
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+<input refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 3]" name="Union All Input 3">
+          <inputColumns>
+            <inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 3].Columns[Source_Row_ID_Int]" cachedDataType="i4" cachedName="Source_Row_ID_Int" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Source_Row_ID_Int]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Source_Row_ID_Int]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 3].Columns[Invoice]" cachedDataType="wstr" cachedLength="200" cachedName="Invoice" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Invoice]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Invoice]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 3].Columns[StockCode]" cachedDataType="wstr" cachedLength="200" cachedName="StockCode" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[StockCode]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[StockCode]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 3].Columns[Description]" cachedDataType="wstr" cachedLength="200" cachedName="Description" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Description]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Description]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 3].Columns[Quantity]" cachedDataType="wstr" cachedLength="200" cachedName="Quantity" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Quantity]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Quantity]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 3].Columns[InvoiceDate]" cachedDataType="wstr" cachedLength="200" cachedName="InvoiceDate" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[InvoiceDate]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[InvoiceDate]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 3].Columns[Price]" cachedDataType="wstr" cachedLength="200" cachedName="Price" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Price]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Price]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 3].Columns[CustomerID]" cachedDataType="wstr" cachedLength="200" cachedName="CustomerID" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[CustomerID]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[CustomerID]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 3].Columns[Country]" cachedDataType="wstr" cachedLength="200" cachedName="Country" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Country]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Country]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 3].Columns[ReasonCode]" cachedDataType="str" cachedLength="20" cachedCodePage="1252" cachedName="ReasonCode" lineageId="Package\DFT Transform and Load FactSales\DER Reason QTY_NONPOS.Outputs[Derived Column Output].Columns[ReasonCode]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[ReasonCode]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 3].Columns[AuditPackageName]" cachedDataType="wstr" cachedLength="100" cachedName="AuditPackageName" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditPackageName]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditPackageName]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 3].Columns[AuditRunID]" cachedDataType="i4" cachedName="AuditRunID" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditRunID]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditRunID]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 3].Columns[AuditLoadedAt]" cachedDataType="dbTimeStamp2" cachedScale="7" cachedName="AuditLoadedAt" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditLoadedAt]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditLoadedAt]}</property>
+              </properties>
+            </inputColumn>
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+<input refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 4]" name="Union All Input 4">
+          <inputColumns>
+            <inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 4].Columns[Source_Row_ID_Int]" cachedDataType="i4" cachedName="Source_Row_ID_Int" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Source_Row_ID_Int]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Source_Row_ID_Int]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 4].Columns[Invoice]" cachedDataType="wstr" cachedLength="200" cachedName="Invoice" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Invoice]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Invoice]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 4].Columns[StockCode]" cachedDataType="wstr" cachedLength="200" cachedName="StockCode" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[StockCode]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[StockCode]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 4].Columns[Description]" cachedDataType="wstr" cachedLength="200" cachedName="Description" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Description]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Description]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 4].Columns[Quantity]" cachedDataType="wstr" cachedLength="200" cachedName="Quantity" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Quantity]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Quantity]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 4].Columns[InvoiceDate]" cachedDataType="wstr" cachedLength="200" cachedName="InvoiceDate" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[InvoiceDate]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[InvoiceDate]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 4].Columns[Price]" cachedDataType="wstr" cachedLength="200" cachedName="Price" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Price]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Price]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 4].Columns[CustomerID]" cachedDataType="wstr" cachedLength="200" cachedName="CustomerID" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[CustomerID]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[CustomerID]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 4].Columns[Country]" cachedDataType="wstr" cachedLength="200" cachedName="Country" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Country]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Country]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 4].Columns[ReasonCode]" cachedDataType="str" cachedLength="20" cachedCodePage="1252" cachedName="ReasonCode" lineageId="Package\DFT Transform and Load FactSales\DER Reason PRICE_NONPOS.Outputs[Derived Column Output].Columns[ReasonCode]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[ReasonCode]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 4].Columns[AuditPackageName]" cachedDataType="wstr" cachedLength="100" cachedName="AuditPackageName" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditPackageName]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditPackageName]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 4].Columns[AuditRunID]" cachedDataType="i4" cachedName="AuditRunID" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditRunID]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditRunID]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 4].Columns[AuditLoadedAt]" cachedDataType="dbTimeStamp2" cachedScale="7" cachedName="AuditLoadedAt" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditLoadedAt]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditLoadedAt]}</property>
+              </properties>
+            </inputColumn>
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+<input refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 5]" name="Union All Input 5">
+          <inputColumns>
+            <inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 5].Columns[Source_Row_ID_Int]" cachedDataType="i4" cachedName="Source_Row_ID_Int" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Source_Row_ID_Int]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Source_Row_ID_Int]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 5].Columns[Invoice]" cachedDataType="wstr" cachedLength="200" cachedName="Invoice" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Invoice]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Invoice]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 5].Columns[StockCode]" cachedDataType="wstr" cachedLength="200" cachedName="StockCode" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[StockCode]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[StockCode]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 5].Columns[Description]" cachedDataType="wstr" cachedLength="200" cachedName="Description" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Description]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Description]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 5].Columns[Quantity]" cachedDataType="wstr" cachedLength="200" cachedName="Quantity" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Quantity]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Quantity]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 5].Columns[InvoiceDate]" cachedDataType="wstr" cachedLength="200" cachedName="InvoiceDate" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[InvoiceDate]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[InvoiceDate]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 5].Columns[Price]" cachedDataType="wstr" cachedLength="200" cachedName="Price" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Price]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Price]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 5].Columns[CustomerID]" cachedDataType="wstr" cachedLength="200" cachedName="CustomerID" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[CustomerID]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[CustomerID]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 5].Columns[Country]" cachedDataType="wstr" cachedLength="200" cachedName="Country" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Country]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Country]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 5].Columns[ReasonCode]" cachedDataType="str" cachedLength="20" cachedCodePage="1252" cachedName="ReasonCode" lineageId="Package\DFT Transform and Load FactSales\DER Reason NON_MERCH.Outputs[Derived Column Output].Columns[ReasonCode]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[ReasonCode]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 5].Columns[AuditPackageName]" cachedDataType="wstr" cachedLength="100" cachedName="AuditPackageName" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditPackageName]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditPackageName]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 5].Columns[AuditRunID]" cachedDataType="i4" cachedName="AuditRunID" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditRunID]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditRunID]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 5].Columns[AuditLoadedAt]" cachedDataType="dbTimeStamp2" cachedScale="7" cachedName="AuditLoadedAt" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditLoadedAt]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditLoadedAt]}</property>
+              </properties>
+            </inputColumn>
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+<input refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 6]" name="Union All Input 6">
+          <inputColumns>
+            <inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 6].Columns[Source_Row_ID_Int]" cachedDataType="i4" cachedName="Source_Row_ID_Int" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Source_Row_ID_Int]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Source_Row_ID_Int]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 6].Columns[Invoice]" cachedDataType="wstr" cachedLength="200" cachedName="Invoice" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Invoice]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Invoice]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 6].Columns[StockCode]" cachedDataType="wstr" cachedLength="200" cachedName="StockCode" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[StockCode]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[StockCode]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 6].Columns[Description]" cachedDataType="wstr" cachedLength="200" cachedName="Description" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Description]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Description]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 6].Columns[Quantity]" cachedDataType="wstr" cachedLength="200" cachedName="Quantity" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Quantity]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Quantity]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 6].Columns[InvoiceDate]" cachedDataType="wstr" cachedLength="200" cachedName="InvoiceDate" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[InvoiceDate]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[InvoiceDate]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 6].Columns[Price]" cachedDataType="wstr" cachedLength="200" cachedName="Price" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Price]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Price]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 6].Columns[CustomerID]" cachedDataType="wstr" cachedLength="200" cachedName="CustomerID" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[CustomerID]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[CustomerID]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 6].Columns[Country]" cachedDataType="wstr" cachedLength="200" cachedName="Country" lineageId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output].Columns[Country]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Country]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 6].Columns[ReasonCode]" cachedDataType="str" cachedLength="20" cachedCodePage="1252" cachedName="ReasonCode" lineageId="Package\DFT Transform and Load FactSales\DER Reason NO_CATEGORY.Outputs[Derived Column Output].Columns[ReasonCode]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[ReasonCode]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 6].Columns[AuditPackageName]" cachedDataType="wstr" cachedLength="100" cachedName="AuditPackageName" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditPackageName]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditPackageName]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 6].Columns[AuditRunID]" cachedDataType="i4" cachedName="AuditRunID" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditRunID]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditRunID]}</property>
+              </properties>
+            </inputColumn>
+<inputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 6].Columns[AuditLoadedAt]" cachedDataType="dbTimeStamp2" cachedScale="7" cachedName="AuditLoadedAt" lineageId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output].Columns[AuditLoadedAt]">
+              <properties>
+                <property containsID="true" dataType="System.Int32" description="Output column lineage ID" name="OutputColumnLineageID">#{Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditLoadedAt]}</property>
+              </properties>
+            </inputColumn>
+          </inputColumns>
+          <externalMetadataColumns/>
+        </input>
+<input refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 7]" dangling="true" hasSideEffects="true" name="Union All Input 7">
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1]" name="Union All Output 1">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Source_Row_ID_Int]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Source_Row_ID_Int]" name="Source_Row_ID_Int"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Invoice]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Invoice]" name="Invoice"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[StockCode]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[StockCode]" name="StockCode"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Description]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Description]" name="Description"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Quantity]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Quantity]" name="Quantity"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[InvoiceDate]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[InvoiceDate]" name="InvoiceDate"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Price]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Price]" name="Price"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[CustomerID]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[CustomerID]" name="CustomerID"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Country]" dataType="wstr" length="200" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Country]" name="Country"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[ReasonCode]" dataType="str" length="20" codePage="1252" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[ReasonCode]" name="ReasonCode"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditPackageName]" dataType="wstr" length="100" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditPackageName]" name="AuditPackageName"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditRunID]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditRunID]" name="AuditRunID"/>
+<outputColumn refId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditLoadedAt]" dataType="dbTimeStamp2" scale="7" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditLoadedAt]" name="AuditLoadedAt"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\RC Rows Rejected" componentClassID="Microsoft.RowCount" contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Counts rows as they pass through a data flow." name="RC Rows Rejected">
+      <properties>
+        <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::RowsRejected</property>
+      </properties>
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\RC Rows Rejected.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+          <externalMetadataColumns/>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\RC Rows Rejected.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT Transform and Load FactSales\RC Rows Rejected.Inputs[Row Count Input 1]">
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+<component refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="OLE DB Destination" name="OLE DB Destination Audit_RejectedRows" usesDispositions="true" version="4">
+      <properties>
+        <property dataType="System.Int32" name="CommandTimeout">0</property>
+        <property dataType="System.String" name="OpenRowset">[dbo].[Audit_RejectedRows]</property>
+        <property dataType="System.String" name="OpenRowsetVariable"></property>
+        <property dataType="System.String" name="SqlCommand"></property>
+        <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+        <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+        <property dataType="System.Int32" name="AccessMode" typeConverter="AccessMode">3</property>
+        <property dataType="System.Boolean" name="FastLoadKeepIdentity">false</property>
+        <property dataType="System.Boolean" name="FastLoadKeepNulls">true</property>
+        <property dataType="System.String" name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+        <property dataType="System.Int32" name="FastLoadMaxInsertCommitSize">2147483647</property>
+      </properties>
+      <connections>
+        <connection refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[RetailBI]" connectionManagerRefId="Package.ConnectionManagers[RetailBI]" name="OleDbConnection"/>
+      </connections>
+      <inputs>
+        <input refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
+          <inputColumns>
+            <inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].Columns[Source_Row_ID_Int]" cachedDataType="i4" cachedName="Source_Row_ID_Int" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Source_Row_ID_Int]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[Source_Row_ID]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].Columns[Invoice]" cachedDataType="wstr" cachedLength="200" cachedName="Invoice" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Invoice]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[Invoice]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].Columns[StockCode]" cachedDataType="wstr" cachedLength="200" cachedName="StockCode" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[StockCode]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[StockCode]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].Columns[Description]" cachedDataType="wstr" cachedLength="200" cachedName="Description" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Description]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[Description]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].Columns[Quantity]" cachedDataType="wstr" cachedLength="200" cachedName="Quantity" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Quantity]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[Quantity]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].Columns[InvoiceDate]" cachedDataType="wstr" cachedLength="200" cachedName="InvoiceDate" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[InvoiceDate]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[InvoiceDate]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].Columns[Price]" cachedDataType="wstr" cachedLength="200" cachedName="Price" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Price]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[Price]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].Columns[CustomerID]" cachedDataType="wstr" cachedLength="200" cachedName="CustomerID" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[CustomerID]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].Columns[Country]" cachedDataType="wstr" cachedLength="200" cachedName="Country" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[Country]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[Country]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].Columns[ReasonCode]" cachedDataType="str" cachedLength="20" cachedCodePage="1252" cachedName="ReasonCode" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[ReasonCode]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[ReasonCode]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].Columns[AuditPackageName]" cachedDataType="wstr" cachedLength="100" cachedName="AuditPackageName" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditPackageName]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[PackageName]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].Columns[AuditRunID]" cachedDataType="i4" cachedName="AuditRunID" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditRunID]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[RunID]"/>
+<inputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].Columns[AuditLoadedAt]" cachedDataType="dbTimeStamp2" cachedScale="7" cachedName="AuditLoadedAt" lineageId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1].Columns[AuditLoadedAt]" externalMetadataColumnId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[LoadedAt]"/>
+          </inputColumns>
+          <externalMetadataColumns isUsed="True">
+            <externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[Source_Row_ID]" dataType="i4" name="Source_Row_ID"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[Invoice]" dataType="wstr" length="200" name="Invoice"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[StockCode]" dataType="wstr" length="200" name="StockCode"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[Description]" dataType="wstr" length="200" name="Description"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[Quantity]" dataType="wstr" length="200" name="Quantity"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[InvoiceDate]" dataType="wstr" length="200" name="InvoiceDate"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[Price]" dataType="wstr" length="200" name="Price"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]" dataType="wstr" length="200" name="CustomerID"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[Country]" dataType="wstr" length="200" name="Country"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[ReasonCode]" dataType="str" length="20" codePage="1252" name="ReasonCode"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[PackageName]" dataType="wstr" length="100" name="PackageName"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[RunID]" dataType="i4" name="RunID"/>
+<externalMetadataColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input].ExternalColumns[LoadedAt]" dataType="dbTimeStamp2" scale="7" name="LoadedAt"/>
+          </externalMetadataColumns>
+        </input>
+      </inputs>
+      <outputs>
+        <output refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input]">
+          <outputColumns>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+            <outputColumn refId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+          </outputColumns>
+          <externalMetadataColumns/>
+        </output>
+      </outputs>
+    </component>
+          </components>
+          <paths>
+            <path refId="Package\DFT Transform and Load FactSales.Paths[Source to RC Read]" endId="Package\DFT Transform and Load FactSales\RC Rows Read.Inputs[Row Count Input 1]" name="Source to RC Read" startId="Package\DFT Transform and Load FactSales\OLE DB Source stg_InvoiceLines.Outputs[OLE DB Source Output]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[RC Read to DER Normalize]" endId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Inputs[Derived Column Input]" name="RC Read to DER Normalize" startId="Package\DFT Transform and Load FactSales\RC Rows Read.Outputs[Row Count Output 1]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[DER Normalize to CS CXL]" endId="Package\DFT Transform and Load FactSales\CS Check CXL.Inputs[Conditional Split Input]" name="DER Normalize to CS CXL" startId="Package\DFT Transform and Load FactSales\DER Normalize and Audit Metadata.Outputs[Derived Column Output]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[CS CXL Not CXL to DCV]" endId="Package\DFT Transform and Load FactSales\DCV Convert Types.Inputs[Data Conversion Input]" name="CS CXL Not CXL to DCV" startId="Package\DFT Transform and Load FactSales\CS Check CXL.Outputs[Not CXL]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[DCV to CS Rules]" endId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Inputs[Conditional Split Input]" name="DCV to CS Rules" startId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Output]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[CS Rules Valid to LKP DimProduct]" endId="Package\DFT Transform and Load FactSales\LKP DimProduct.Inputs[Lookup Input]" name="CS Rules Valid to LKP DimProduct" startId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Outputs[Valid Merchandise]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[LKP Match to DER Fact]" endId="Package\DFT Transform and Load FactSales\DER Fact Columns.Inputs[Derived Column Input]" name="LKP Match to DER Fact" startId="Package\DFT Transform and Load FactSales\LKP DimProduct.Outputs[Lookup Match Output]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[DER Fact to RC Inserted]" endId="Package\DFT Transform and Load FactSales\RC Rows Inserted.Inputs[Row Count Input 1]" name="DER Fact to RC Inserted" startId="Package\DFT Transform and Load FactSales\DER Fact Columns.Outputs[Derived Column Output]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[RC Inserted to FactSales]" endId="Package\DFT Transform and Load FactSales\OLE DB Destination FactSales.Inputs[OLE DB Destination Input]" name="RC Inserted to FactSales" startId="Package\DFT Transform and Load FactSales\RC Rows Inserted.Outputs[Row Count Output 1]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[DCV Error to RC Convert Error]" endId="Package\DFT Transform and Load FactSales\RC Convert Error.Inputs[Row Count Input 1]" name="DCV Error to RC Convert Error" startId="Package\DFT Transform and Load FactSales\DCV Convert Types.Outputs[Data Conversion Error Output]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[LKP No Match to RC No Category]" endId="Package\DFT Transform and Load FactSales\RC No Category.Inputs[Row Count Input 1]" name="LKP No Match to RC No Category" startId="Package\DFT Transform and Load FactSales\LKP DimProduct.Outputs[Lookup No Match Output]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[CXL to DER Reason CXL]" endId="Package\DFT Transform and Load FactSales\DER Reason CXL.Inputs[Derived Column Input]" name="CXL to DER Reason CXL" startId="Package\DFT Transform and Load FactSales\CS Check CXL.Outputs[CXL]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[CONVERT_ERROR to DER Reason CONVERT_ERROR]" endId="Package\DFT Transform and Load FactSales\DER Reason CONVERT_ERROR.Inputs[Derived Column Input]" name="CONVERT_ERROR to DER Reason CONVERT_ERROR" startId="Package\DFT Transform and Load FactSales\RC Convert Error.Outputs[Row Count Output 1]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[QTY_NONPOS to DER Reason QTY_NONPOS]" endId="Package\DFT Transform and Load FactSales\DER Reason QTY_NONPOS.Inputs[Derived Column Input]" name="QTY_NONPOS to DER Reason QTY_NONPOS" startId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Outputs[QTY_NONPOS]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[PRICE_NONPOS to DER Reason PRICE_NONPOS]" endId="Package\DFT Transform and Load FactSales\DER Reason PRICE_NONPOS.Inputs[Derived Column Input]" name="PRICE_NONPOS to DER Reason PRICE_NONPOS" startId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Outputs[PRICE_NONPOS]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[NON_MERCH to DER Reason NON_MERCH]" endId="Package\DFT Transform and Load FactSales\DER Reason NON_MERCH.Inputs[Derived Column Input]" name="NON_MERCH to DER Reason NON_MERCH" startId="Package\DFT Transform and Load FactSales\CS Check Business Rules.Outputs[NON_MERCH]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[NO_CATEGORY to DER Reason NO_CATEGORY]" endId="Package\DFT Transform and Load FactSales\DER Reason NO_CATEGORY.Inputs[Derived Column Input]" name="NO_CATEGORY to DER Reason NO_CATEGORY" startId="Package\DFT Transform and Load FactSales\RC No Category.Outputs[Row Count Output 1]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[DER Reason CXL to Union All 1]" endId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 1]" name="DER Reason CXL to Union All 1" startId="Package\DFT Transform and Load FactSales\DER Reason CXL.Outputs[Derived Column Output]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[DER Reason CONVERT_ERROR to Union All 2]" endId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 2]" name="DER Reason CONVERT_ERROR to Union All 2" startId="Package\DFT Transform and Load FactSales\DER Reason CONVERT_ERROR.Outputs[Derived Column Output]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[DER Reason QTY_NONPOS to Union All 3]" endId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 3]" name="DER Reason QTY_NONPOS to Union All 3" startId="Package\DFT Transform and Load FactSales\DER Reason QTY_NONPOS.Outputs[Derived Column Output]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[DER Reason PRICE_NONPOS to Union All 4]" endId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 4]" name="DER Reason PRICE_NONPOS to Union All 4" startId="Package\DFT Transform and Load FactSales\DER Reason PRICE_NONPOS.Outputs[Derived Column Output]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[DER Reason NON_MERCH to Union All 5]" endId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 5]" name="DER Reason NON_MERCH to Union All 5" startId="Package\DFT Transform and Load FactSales\DER Reason NON_MERCH.Outputs[Derived Column Output]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[DER Reason NO_CATEGORY to Union All 6]" endId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Inputs[Union All Input 6]" name="DER Reason NO_CATEGORY to Union All 6" startId="Package\DFT Transform and Load FactSales\DER Reason NO_CATEGORY.Outputs[Derived Column Output]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[Union All to RC Rejected]" endId="Package\DFT Transform and Load FactSales\RC Rows Rejected.Inputs[Row Count Input 1]" name="Union All to RC Rejected" startId="Package\DFT Transform and Load FactSales\Union All Audit Rows.Outputs[Union All Output 1]"/>
+<path refId="Package\DFT Transform and Load FactSales.Paths[RC Rejected to Audit]" endId="Package\DFT Transform and Load FactSales\OLE DB Destination Audit_RejectedRows.Inputs[OLE DB Destination Input]" name="RC Rejected to Audit" startId="Package\DFT Transform and Load FactSales\RC Rows Rejected.Outputs[Row Count Output 1]"/>
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Check Safety Nets" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{6AB1AA0B-8B0E-4525-83E9-167AC81F05AF}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Check Safety Nets" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; (C) 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{9E3A7F15-0F00-4C32-8FCA-F31597BC50E5}" SQLTask:SqlStatementSource="IF ? &gt; 0 OR ? &gt; 0&#10;BEGIN&#10;    THROW 52001, 'Safety net triggered: CONVERT_ERROR or NO_CATEGORY rows detected in Audit_RejectedRows.', 1;&#10;END;" SQLTask:ResultType="ResultSetType_None" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::ConvertErrorCount" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1"/>
+<SQLTask:ParameterBinding SQLTask:ParameterName="1" SQLTask:DtsVariableName="User::NoCategoryCount" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1"/>
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Prune DimCustomer" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{8E09DFCE-6A80-4D87-86B4-2FADE88936F1}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Prune DimCustomer" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; (C) 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{9E3A7F15-0F00-4C32-8FCA-F31597BC50E5}" SQLTask:SqlStatementSource="DELETE FROM dbo.DimCustomer&#10;WHERE CustomerKey &lt;&gt; -1&#10;  AND NOT EXISTS (&#10;      SELECT 1&#10;      FROM dbo.FactSales AS f&#10;      WHERE f.CustomerKey = dbo.DimCustomer.CustomerKey&#10;  );" SQLTask:ResultType="ResultSetType_None" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Populate Customer Attributes" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{3D7B8B29-B2ED-4F35-8DA7-DF45BE366EC1}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Populate Customer Attributes" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; (C) 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{9E3A7F15-0F00-4C32-8FCA-F31597BC50E5}" SQLTask:SqlStatementSource="EXEC dbo.usp_PopulateCustomerAttributes;" SQLTask:ResultType="ResultSetType_None" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Update ETL_CurrentVersion" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{585137D4-C0E2-44C9-BE68-465FC05DD885}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Update ETL_CurrentVersion" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; (C) 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{9E3A7F15-0F00-4C32-8FCA-F31597BC50E5}" SQLTask:SqlStatementSource="DECLARE @RunID INT = ?;&#10;DECLARE @Stamp NVARCHAR(50) = CONVERT(NVARCHAR(10), SYSDATETIME(), 23) + N'-run' + CAST(@RunID AS NVARCHAR(20));&#10;&#10;IF EXISTS (SELECT 1 FROM dbo.ETL_CurrentVersion)&#10;    UPDATE dbo.ETL_CurrentVersion&#10;    SET VersionStamp = @Stamp,&#10;        RunID = @RunID,&#10;        SetAt = SYSDATETIME();&#10;ELSE&#10;    INSERT INTO dbo.ETL_CurrentVersion (VersionStamp, RunID, SetAt)&#10;    VALUES (@Stamp, @RunID, SYSDATETIME());" SQLTask:ResultType="ResultSetType_None" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::RunID" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1"/>
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Update RunLog Succeeded" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{96AE9095-93A7-4A5E-AC54-99F5EF1A0E42}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Update RunLog Succeeded" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; (C) 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{9E3A7F15-0F00-4C32-8FCA-F31597BC50E5}" SQLTask:SqlStatementSource="UPDATE dbo.ETL_RunLog&#10;SET Status = N'Succeeded',&#10;    EndedAt = SYSDATETIME(),&#10;    RowsRead = ?,&#10;    RowsInserted = ?,&#10;    RowsRejected = ?&#10;WHERE RunID = ?;" SQLTask:ResultType="ResultSetType_None" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::RowsRead" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1"/>
+<SQLTask:ParameterBinding SQLTask:ParameterName="1" SQLTask:DtsVariableName="User::RowsInserted" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1"/>
+<SQLTask:ParameterBinding SQLTask:ParameterName="2" SQLTask:DtsVariableName="User::RowsRejected" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1"/>
+<SQLTask:ParameterBinding SQLTask:ParameterName="3" SQLTask:DtsVariableName="User::RunID" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1"/>
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Insert RunLog Running -&gt; Clear Star Schema]" DTS:CreationName="" DTS:DTSID="{F4E63043-9307-4226-933D-860D13D4B2F9}" DTS:From="Package\Insert RunLog Running" DTS:LogicalAnd="True" DTS:ObjectName="Insert RunLog Running -&gt; Clear Star Schema" DTS:To="Package\Clear Star Schema"/>
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Clear Star Schema -&gt; Load DimProduct]" DTS:CreationName="" DTS:DTSID="{A700B1C8-74C1-45B8-A3AF-557E30BC1220}" DTS:From="Package\Clear Star Schema" DTS:LogicalAnd="True" DTS:ObjectName="Clear Star Schema -&gt; Load DimProduct" DTS:To="Package\Load DimProduct"/>
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Load DimProduct -&gt; Load DimCustomer]" DTS:CreationName="" DTS:DTSID="{11E2ABEC-8303-4BED-AEE9-710EEB3645FA}" DTS:From="Package\Load DimProduct" DTS:LogicalAnd="True" DTS:ObjectName="Load DimProduct -&gt; Load DimCustomer" DTS:To="Package\Load DimCustomer"/>
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Load DimCustomer -&gt; DFT Transform and Load FactSales]" DTS:CreationName="" DTS:DTSID="{F2B7AEDA-6AD7-420A-B73E-372EDF0D0767}" DTS:From="Package\Load DimCustomer" DTS:LogicalAnd="True" DTS:ObjectName="Load DimCustomer -&gt; DFT Transform and Load FactSales" DTS:To="Package\DFT Transform and Load FactSales"/>
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[DFT Transform and Load FactSales -&gt; Check Safety Nets]" DTS:CreationName="" DTS:DTSID="{A02D5967-3F9B-4B6C-8978-A2D3E6449BCC}" DTS:From="Package\DFT Transform and Load FactSales" DTS:LogicalAnd="True" DTS:ObjectName="DFT Transform and Load FactSales -&gt; Check Safety Nets" DTS:To="Package\Check Safety Nets"/>
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Check Safety Nets -&gt; Prune DimCustomer]" DTS:CreationName="" DTS:DTSID="{39C29801-7500-4462-9D0A-1269B57085B9}" DTS:From="Package\Check Safety Nets" DTS:LogicalAnd="True" DTS:ObjectName="Check Safety Nets -&gt; Prune DimCustomer" DTS:To="Package\Prune DimCustomer"/>
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Prune DimCustomer -&gt; Populate Customer Attributes]" DTS:CreationName="" DTS:DTSID="{3B9E9498-D6D0-4671-A6B3-385CD0E8C72D}" DTS:From="Package\Prune DimCustomer" DTS:LogicalAnd="True" DTS:ObjectName="Prune DimCustomer -&gt; Populate Customer Attributes" DTS:To="Package\Populate Customer Attributes"/>
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Populate Customer Attributes -&gt; Update ETL_CurrentVersion]" DTS:CreationName="" DTS:DTSID="{B5FA375A-CE89-46EB-A15E-F184B4AFA90A}" DTS:From="Package\Populate Customer Attributes" DTS:LogicalAnd="True" DTS:ObjectName="Populate Customer Attributes -&gt; Update ETL_CurrentVersion" DTS:To="Package\Update ETL_CurrentVersion"/>
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Update ETL_CurrentVersion -&gt; Update RunLog Succeeded]" DTS:CreationName="" DTS:DTSID="{3F34F08B-62C3-40E6-86B9-56DD6B2F6BC5}" DTS:From="Package\Update ETL_CurrentVersion" DTS:LogicalAnd="True" DTS:ObjectName="Update ETL_CurrentVersion -&gt; Update RunLog Succeeded" DTS:To="Package\Update RunLog Succeeded"/>
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler DTS:refId="Package.EventHandlers[OnError]" DTS:CreationName="OnError" DTS:DTSID="{C85564C6-C8BE-4939-A8C6-93492F63FE25}" DTS:EventID="0" DTS:EventName="OnError" DTS:LocaleID="-1">
+      <DTS:Variables/>
+      <DTS:Executables>
+        <DTS:Executable DTS:refId="Package.EventHandlers[OnError]\Update RunLog Failed" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{99012388-9A2C-4A33-AAD2-4D39C90AF962}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Update RunLog Failed" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; (C) 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{9E3A7F15-0F00-4C32-8FCA-F31597BC50E5}" SQLTask:SqlStatementSource="UPDATE dbo.ETL_RunLog&#10;SET Status = N'Failed',&#10;    EndedAt = SYSDATETIME()&#10;WHERE RunID = ? AND Status = N'Running';" SQLTask:ResultType="ResultSetType_None" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::RunID" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1"/>
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+</DTS:Executable>

@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{D183A3D8-5FD8-494B-B014-37F57B35E655}") = "BI_Project_ETL", "BI_Project_ETL.dtproj", "{2D8D1870-54C6-421D-995E-014F6766F5FF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2D8D1870-54C6-421D-995E-014F6766F5FF}.Development|Default.ActiveCfg = Development
+		{2D8D1870-54C6-421D-995E-014F6766F5FF}.Development|Default.Build.0 = Development
+		{2D8D1870-54C6-421D-995E-014F6766F5FF}.Development|Default.Deploy.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {66BB77E8-874E-4459-A28F-76E15CB4A987}
+	EndGlobalSection
+EndGlobal
