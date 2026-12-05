@@ -191,7 +191,7 @@ Each owner fills in the version the team should use.
 | SQL Server and SSMS | Zain | |
 | Visual Studio / SSDT with SSIS | Fetyan | |
 | Power BI Desktop | Layali, Renad | |
-| Python, Jupyter, pandas, scikit-learn, matplotlib, pyodbc | Khodier | |
+| Python, Jupyter, pandas, scikit-learn, matplotlib, pyodbc | Khodier | Python 3.12.4, Jupyter 1.1.1, pandas 3.1.2, scikit-learn 1.9.1, matplotlib 3.11.2, pyodbc 5.5.0, ODBC Driver 17 for SQL Server |
 | Editor for the report (for example Word) | Moaz | |
 
 ## Where to start
