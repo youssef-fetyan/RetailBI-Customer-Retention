@@ -110,24 +110,33 @@ RETURN
 IF(
     ISBLANK(CohortMK) || ISBLANK(Offset),
     BLANK(),
-    IF(TargetMonthExists = 0 || Unobserved > 0, "N/A", FORMAT(DIVIDE(ActiveCustomers, CohortSize, 0), "0.0%")))
+    IF(
+        TargetMonthExists = 0 || UnobservedDays > 0,
+        "n/a",
+        FORMAT(DIVIDE(ActiveCustomers, CohortSize, 0), "0.0%")
+    )
+)
+```
 
-3. Required Methodological Notes for Dashboard Pages (D1, D2, D3, D9, D10, D12)
+---
 
-• D1 (Geographic Skew): 93.88% of rows (908 of 986 eligible customers) are in the United Kingdom; EIRE and the Netherlands are under-represented. Country comparisons are reliable only for the UK.
-• D2 (Anonymous Sales): Total Store Sales = 3,302,897.96; Identified Customer Sales = 2,920,360.60 (88.42%); Unknown Customer Sales = 382,537.36 (11.58%). Customer KPIs exclude the "Unknown" row and the 14 sampled customers with no valid invoice.
-• D3 (Duplicates Kept): 1,821 exact duplicate copies among valid lines are retained and flagged (DuplicateSeqNo). Removing them shifts total sales by only 0.27% (8,969.44), changes 0 customer repeat statuses, and alters the first-purchase category for 11 of 986 customers.
-• D9 & D12 (Left-Censored Dec 2009 Cohort): The December 2009 cohort (200912, 169 customers, 17.1% of buyers) is left-censored—many were existing customers before data collection began (median 9 invoices vs. 2 in later cohorts; 66.2% of their Dec 2009 cancellations had no prior purchase in the dataset). Flag Dec 2009 on the cohort matrix, and separate the primary ML rate (40.86%, n = 722) from the all-customer rate (44.00%, n = 891) on the ML page.
-• D10 & D4 (Category Mapping & Small Sample Sizes): Product categories are used as derived (1,027 products matched multiple keywords; Other = 5.99% of lines; Gift Vouchers = 10 lines). Nine first-purchase categories have < 30 customers (Christmas & Seasonal 25, Home Comfort & Bedding 25, Stationery & Art Supplies 20, Garden & Outdoor 13, Craft & Sewing 10, Jewellery & Hair Accessories 8, Photo Frames 6, Clocks & Mirrors 5, Bath & Personal Care 4)—always show Eligible Customers beside category repeat rates.
+## 3. Required Methodological Notes for Dashboard Pages (D1, D2, D3, D9, D10, D12)
 
+* **D1 (Geographic Skew):** `93.88%` of rows (`908 of 986` eligible customers) are in the United Kingdom; EIRE and the Netherlands are under-represented. Country comparisons are reliable only for the UK.
+* **D2 (Anonymous Sales):** `Total Store Sales = 3,302,897.96`; `Identified Customer Sales = 2,920,360.60 (88.42%)`; `Unknown Customer Sales = 382,537.36 (11.58%)`. Customer KPIs exclude the `"Unknown"` row and the 14 sampled customers with no valid invoice.
+* **D3 (Duplicates Kept):** `1,821` exact duplicate copies among valid lines are retained and flagged (`DuplicateSeqNo`). Removing them shifts total sales by only `0.27%` (`8,969.44`), changes `0` customer repeat statuses, and alters the first-purchase category for `11 of 986` customers.
+* **D9 & D12 (Left-Censored Dec 2009 Cohort):** The **December 2009 cohort (`200912`, 169 customers, `17.1%` of buyers)** is left-censored—many were existing customers before data collection began (median **9 invoices** vs. **2** in later cohorts; `66.2%` of their Dec 2009 cancellations had no prior purchase in the dataset). Flag Dec 2009 on the cohort matrix, and separate the **primary ML rate (`40.86%`, `n = 722`)** from the **all-customer rate (`44.00%`, `n = 891`)** on the ML page.
+* **D10 & D4 (Category Mapping & Small Sample Sizes):** Product categories are used as derived (`1,027` products matched multiple keywords; `Other` = `5.99%` of lines; `Gift Vouchers` = `10` lines). Nine first-purchase categories have `< 30` customers (`Christmas & Seasonal` 25, `Home Comfort & Bedding` 25, `Stationery & Art Supplies` 20, `Garden & Outdoor` 13, `Craft & Sewing` 10, `Jewellery & Hair Accessories` 8, `Photo Frames` 6, `Clocks & Mirrors` 5, `Bath & Personal Care` 4)—always show `Eligible Customers` beside category repeat rates.
 
-4. Validation Checklist (Verified With Zero Filters)
+---
 
-1. Total Sales = 3,302,897.96
-2. Identified Customer Sales = 2,920,360.60 (Identified Share of Sales = 88.42%)
-3. Eligible Customers = 986
-4. Lifetime Repeat Customers = 701 (Lifetime Repeat Rate = 71.10%)
-5. Customers with Complete 90-Day Window = 891 (90-Day Repeat Customers = 392, 90-Day Repeat Rate = 44.00%)
-6. 90-Day Repeat Rate (Excl. Dec 2009) = 40.86% (295 ÷ 722)
-7. Identified Purchase Days = Cross-Check Purchase Days (FactSales) = 5,361
-8. Cohort Retention Rate at MonthOffset = 1 (average across 200912–201110) = 21.8%, and MonthOffset = 1 for 201111 displays "n/a".
+## 4. Validation Checklist (Verified With Zero Filters)
+
+1. `Total Sales` = **3,302,897.96**
+2. `Identified Customer Sales` = **2,920,360.60** (`Identified Share of Sales` = **88.42%**)
+3. `Eligible Customers` = **986**
+4. `Lifetime Repeat Customers` = **701** (`Lifetime Repeat Rate` = **71.10%**)
+5. `Customers with Complete 90-Day Window` = **891** (`90-Day Repeat Customers` = **392**, `90-Day Repeat Rate` = **44.00%**)
+6. `90-Day Repeat Rate (Excl. Dec 2009)` = **40.86%** (`295 ÷ 722`)
+7. `Identified Purchase Days` = `Cross-Check Purchase Days (FactSales)` = **5,361**
+8. `Cohort Retention Rate` at `MonthOffset = 1` (average across `200912`–`201110`) = **21.8%**, and `MonthOffset = 1` for `201111` displays **`"n/a"`**.
